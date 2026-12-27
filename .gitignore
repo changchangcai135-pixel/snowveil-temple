@@ -1,0 +1,18 @@
+# dependencies & build outputs
+node_modules/
+web/app_snow.bundle.js
+web/vendor_three.js
+mobile_site/
+output/
+output_v*/
+dist/
+
+# local toolchain / caches
+tools/
+.workbuddy/
+*.log
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+edge-*/

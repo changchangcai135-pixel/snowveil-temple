@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0d1016">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>雪隐古寺 · Snowveil Sanctuary</title>
+  <style>
+    :root{--paper:#f0ede6;--muted:#a9a7a3;--gold:#d3b07c;--ice:#a9c3de;--glass:rgba(13,16,22,.66);--line:rgba(240,237,230,.15)}
+    *{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#0b0d12;color:var(--paper);font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+    button,input{font:inherit}button{color:inherit}a{color:inherit;text-decoration:none}#scene{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none;cursor:grab}#scene:active{cursor:grabbing}
+    .vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 44%,transparent 34%,rgba(5,7,11,.15) 70%,rgba(5,7,11,.62) 118%);z-index:2}
+    .grain{position:fixed;inset:0;z-index:3;opacity:.05;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E")}
+    .topbar{position:fixed;z-index:10;left:32px;right:30px;top:22px;height:52px;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+    .brand{display:flex;align-items:center;gap:13px;pointer-events:auto}.brand-mark{width:38px;height:38px;color:var(--gold)}.brand-name{font-family:"SimSun","Songti SC",serif;font-size:18px;letter-spacing:.26em}.brand-sub{font-size:8px;letter-spacing:.28em;color:var(--muted);margin-top:4px}
+    .top-actions{display:flex;align-items:center;gap:18px;pointer-events:auto}.live{font-size:10px;letter-spacing:.14em;color:#c9c8c4;display:flex;align-items:center;gap:8px}.live:before{content:"";width:5px;height:5px;border-radius:50%;background:#b74732;box-shadow:0 0 12px #d74b32}
+    .text-btn{border:0;border-bottom:1px solid var(--line);padding:8px 0;background:none;font-size:11px;letter-spacing:.12em;cursor:pointer;transition:.2s}.text-btn:hover{color:var(--gold);border-color:var(--gold)}
+    .music-btn{display:flex;align-items:center;gap:9px;border:1px solid var(--line);background:rgba(13,16,22,.42);padding:8px 13px;border-radius:20px;cursor:pointer;font-size:10px;letter-spacing:.14em;transition:.25s;backdrop-filter:blur(10px)}
+    .music-btn:hover{border-color:rgba(211,176,124,.6);color:#f1dcb8}.music-btn.playing{border-color:rgba(211,176,124,.72);background:rgba(62,46,28,.44);color:#f3ddb6}
+    .eq{display:flex;align-items:flex-end;gap:2px;height:11px}.eq i{display:block;width:2px;height:3px;background:currentColor;opacity:.75;border-radius:1px}.music-btn.playing .eq i{animation:eq .9s ease-in-out infinite}.music-btn.playing .eq i:nth-child(2){animation-delay:-.35s}.music-btn.playing .eq i:nth-child(3){animation-delay:-.6s}@keyframes eq{0%,100%{height:3px}50%{height:11px}}
+    .hero{position:fixed;z-index:5;left:39px;top:24%;pointer-events:none;text-shadow:0 2px 26px rgba(0,0,0,.55)}.eyebrow{font-size:9px;letter-spacing:.30em;color:var(--gold);margin-bottom:20px}.hero h1{font-family:"SimSun","Songti SC",serif;font-size:clamp(48px,5.6vw,82px);font-weight:400;line-height:1.13;letter-spacing:.14em;margin:0 0 17px}.hero h1 span{display:block}.hero p{font-family:"SimSun","Songti SC",serif;color:#cfd3d8;font-size:12px;letter-spacing:.20em;line-height:2;margin:0}.hero-line{width:32px;height:1px;background:var(--gold);margin:24px 0 13px}.hero small{font-size:8px;letter-spacing:.23em;color:#9b9c9f}
+    .panel{position:fixed;z-index:10;right:28px;top:98px;width:258px;background:linear-gradient(135deg,rgba(21,26,35,.78),rgba(9,11,16,.58));border:1px solid var(--line);border-radius:3px;backdrop-filter:blur(18px);box-shadow:0 18px 60px rgba(0,0,0,.28);transition:.3s}
+    .panel-head{display:flex;justify-content:space-between;align-items:center;padding:16px 18px 13px;border-bottom:1px solid var(--line)}.panel-title{font-size:11px;letter-spacing:.20em}.panel-index{font-family:Georgia,serif;color:var(--gold);font-size:11px;font-style:italic}.panel-body{padding:15px 18px 16px}
+    .control-label{display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:.1em;color:#c0bfbc;margin-bottom:9px}.control-label output{color:var(--gold);font-family:Georgia,serif;font-size:11px;font-style:italic}
+    .slider{display:block;width:100%;height:16px;margin:0 0 15px;appearance:none;background:transparent;cursor:pointer}.slider::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,#a98a60,#4f5560)}.slider::-webkit-slider-thumb{appearance:none;width:9px;height:9px;border:1px solid #e0c594;border-radius:50%;background:#151920;margin-top:-3.5px;box-shadow:0 0 0 3px rgba(211,176,124,.10)}
+    .moods{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:2px 0 15px}.mood{border:1px solid var(--line);background:rgba(255,255,255,.025);padding:8px 2px;font-size:10px;letter-spacing:.04em;cursor:pointer;transition:.2s}.mood:hover,.mood.active{border-color:rgba(211,176,124,.7);background:rgba(211,176,124,.12);color:#f2ddb9}
+    .switch-row{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px;margin-top:2px}.switch-row + .switch-row{margin-top:12px}.switch-copy b{display:block;font-size:10px;font-weight:400;letter-spacing:.1em}.switch-copy small{display:block;font-size:8px;color:#83888f;margin-top:4px;letter-spacing:.08em}.switch{width:31px;height:16px;border:1px solid #5f6672;border-radius:10px;background:#20252e;padding:0;position:relative;cursor:pointer}.switch:after{content:"";position:absolute;top:3px;left:3px;width:8px;height:8px;background:#7d838d;border-radius:50%;transition:.25s}.switch.on{background:#75603f;border-color:#b4905b}.switch.on:after{left:17px;background:#f1e0c2;box-shadow:0 0 8px #d2ad6b}
+    .panel-toggle{display:none}.dock-wrap{position:fixed;z-index:10;left:50%;bottom:28px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:11px}.dock-label{font-size:8px;letter-spacing:.28em;color:#a6a7ab}.dock{display:flex;gap:3px;background:rgba(10,13,19,.62);border:1px solid var(--line);padding:5px;border-radius:3px;backdrop-filter:blur(14px)}.view-btn{border:0;background:transparent;min-width:104px;padding:10px 13px;font-size:10px;letter-spacing:.11em;color:#a8abb1;cursor:pointer;position:relative;transition:.25s}.view-btn:hover{color:#fff}.view-btn.active{color:#f3dcb6;background:rgba(211,176,124,.13)}.view-btn.active:after{content:"";position:absolute;bottom:3px;left:50%;width:12px;height:1px;background:var(--gold);transform:translateX(-50%)}
+    .hint{position:fixed;z-index:6;left:35px;bottom:30px;display:flex;align-items:center;gap:12px;color:#91949a;font-size:9px;letter-spacing:.1em;pointer-events:none}.mouse{width:16px;height:24px;border:1px solid #747a83;border-radius:9px;position:relative}.mouse:after{content:"";position:absolute;width:1px;height:5px;background:#b7b1a4;left:7px;top:4px}.hint b{font-weight:400;color:#c8c7c2}
+    .compass{position:fixed;right:42px;bottom:34px;z-index:6;width:42px;height:42px;border:1px solid rgba(240,237,230,.2);border-radius:50%;pointer-events:none}.compass:before{content:"N";position:absolute;top:-15px;left:17px;font:8px Georgia;color:#a9a59c}.needle{position:absolute;left:18px;top:7px;width:4px;height:27px;transform-origin:50% 50%}.needle:before{content:"";position:absolute;border-left:2px solid transparent;border-right:2px solid transparent;border-bottom:13px solid #b24532;left:0;top:0}.needle:after{content:"";position:absolute;border-left:2px solid transparent;border-right:2px solid transparent;border-top:13px solid #716b62;left:0;bottom:0}
+    #hotspots{position:fixed;inset:0;z-index:4;pointer-events:none}.hotspot{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;background:none;border:0;padding:0;cursor:pointer;display:flex;align-items:center;gap:7px;opacity:.78;transition:opacity .2s}.hotspot:hover{opacity:1}.hotspot-dot{width:17px;height:17px;border:1px solid rgba(236,219,190,.7);border-radius:50%;position:relative;box-shadow:0 0 0 4px rgba(0,0,0,.14)}.hotspot-dot:after{content:"";position:absolute;width:3px;height:3px;background:#f1d49f;left:6px;top:6px;border-radius:50%}.hotspot-label{font-size:9px;letter-spacing:.12em;background:rgba(9,12,18,.6);padding:5px 8px;backdrop-filter:blur(8px);border-left:1px solid #b08c5a;white-space:nowrap}
+    .toast{position:fixed;z-index:15;left:50%;top:88px;transform:translate(-50%,-12px);padding:11px 18px;background:rgba(12,15,21,.84);border:1px solid var(--line);backdrop-filter:blur(14px);font-family:"SimSun",serif;font-size:12px;letter-spacing:.08em;opacity:0;pointer-events:none;transition:.35s;max-width:84vw;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+    .modal{position:fixed;inset:0;z-index:30;background:rgba(5,7,11,.8);backdrop-filter:blur(18px);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:.3s}.modal.open{opacity:1;visibility:visible}.modal-card{width:min(680px,calc(100% - 44px));max-height:86vh;overflow:auto;background:#11151c;border:1px solid #3b4350;display:grid;grid-template-columns:1fr;position:relative}.modal-image{width:100%;height:100%;object-fit:cover;min-height:420px;filter:saturate(.9)}.modal-copy{padding:40px 34px}.modal-copy .eyebrow{margin-bottom:12px}.modal-copy h2{font-family:"SimSun",serif;font-size:30px;font-weight:400;letter-spacing:.12em;margin:0 0 18px}.modal-copy p{font-size:12px;line-height:2;color:#b9bcc2}.modal-copy ul{list-style:none;padding:0;margin:20px 0}.modal-copy li{font-size:10px;padding:8px 0;border-bottom:1px solid var(--line);color:#cdcdc8}.modal-close{position:absolute;right:24px;top:20px;border:0;background:none;font-size:22px;cursor:pointer}.tech{margin-top:20px;font-size:8px;letter-spacing:.18em;color:#7e838c;line-height:1.9}
+    .loader{position:fixed;inset:0;z-index:50;background:#0b0e14;display:flex;align-items:center;justify-content:center;transition:opacity .9s,visibility .9s}.loader.done{opacity:0;visibility:hidden}.loader-inner{text-align:center;width:280px}.loader-symbol{font-family:"SimSun",serif;font-size:44px;letter-spacing:.24em;color:#e6d8be;margin-bottom:16px}.loader-en{font:9px Georgia;letter-spacing:.32em;color:#858b95;margin-bottom:33px}.load-track{height:1px;background:#2a303b;position:relative;overflow:hidden}.load-fill{height:100%;width:2%;background:#c7a26b;transition:width .25s}.load-meta{display:flex;justify-content:space-between;margin-top:12px;font-size:8px;letter-spacing:.16em;color:#7d838e}.loader-error{font-size:11px;line-height:1.8;color:#d6b79e;margin-top:18px}
+
+    /* ======================= 手机 / 触屏竖屏适配 ======================= */
+    .panel-close{display:none}.v-short{display:none}.sheet-backdrop{display:none}
+    @media (max-width: 960px) {
+      html,body{height:100%;overscroll-behavior:none;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+      body{position:fixed;inset:0;width:100%;height:100%}
+      #scene{touch-action:none;-webkit-user-select:none;user-select:none}
+      .vignette{background:radial-gradient(circle at 50% 42%,transparent 30%,rgba(5,7,11,.12) 66%,rgba(5,7,11,.58) 112%)}
+      .topbar{left:max(14px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));top:calc(10px + env(safe-area-inset-top));height:42px}
+      .brand{gap:8px}.brand-mark{width:30px;height:30px}.brand-name{font-size:15px;letter-spacing:.18em}.brand-sub{display:none}
+      .top-actions{gap:9px}.live,.top-actions a.text-btn{display:none}
+      .music-btn{padding:7px 10px;font-size:9px;letter-spacing:.08em;gap:6px;background:rgba(13,16,22,.55)}
+      .music-btn .eq{height:10px}
+      #aboutBtn{font-size:10px;letter-spacing:.08em;padding:6px 0;border-bottom-color:rgba(240,237,230,.32)}
+      .hero{display:none}
+      .panel-toggle{display:flex;align-items:center;gap:6px;position:fixed;right:max(14px,env(safe-area-inset-right));top:calc(66px + env(safe-area-inset-top));z-index:20;border:1px solid rgba(240,237,230,.24);background:rgba(13,16,22,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:9px 13px;border-radius:20px;font-size:10px;letter-spacing:.12em;color:#e9dfcc;box-shadow:0 6px 20px rgba(0,0,0,.28)}
+      .panel-toggle:before{content:"";width:11px;height:8px;border-top:1px solid currentColor;border-bottom:1px solid currentColor;box-shadow:0 0 0 0 transparent;position:relative;opacity:.8;background:linear-gradient(currentColor,currentColor) center/100% 1px no-repeat}
+      .sheet-backdrop{display:block;position:fixed;inset:0;z-index:40;background:rgba(4,7,12,.55);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);opacity:0;pointer-events:none;transition:opacity .28s}
+      .sheet-backdrop.show{opacity:1;pointer-events:auto}
+      .panel{position:fixed;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));top:auto;bottom:calc(10px + env(safe-area-inset-bottom));width:auto;max-height:min(78vh,720px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border-radius:16px;background:linear-gradient(180deg,rgba(22,27,36,.975),rgba(10,12,18,.975));border:1px solid rgba(240,237,230,.22);box-shadow:0 24px 70px rgba(0,0,0,.62);z-index:45;transition:transform .32s cubic-bezier(.22,.8,.26,1),opacity .22s;transform:none;opacity:1;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+      .panel.collapsed{transform:translateY(calc(100% + 34px));opacity:0;pointer-events:none}
+      .panel-head{position:sticky;top:0;z-index:2;background:rgba(17,21,29,.98);padding:15px 16px 13px;border-radius:16px 16px 0 0;border-bottom:1px solid var(--line)}
+      .panel-title{font-size:12px;letter-spacing:.18em}.panel-index{font-size:10px;margin-right:40px}
+      .panel-close{display:flex;position:absolute;right:10px;top:8px;width:34px;height:34px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:50%;background:rgba(255,255,255,.04);font-size:20px;line-height:1;cursor:pointer;color:#e7dfd0}
+      .panel-body{padding:14px 16px calc(18px + env(safe-area-inset-bottom))}
+      .control-label{font-size:11px;margin-bottom:8px}.control-label output{font-size:12px}
+      .slider{height:30px;margin-bottom:11px}
+      .slider::-webkit-slider-runnable-track{height:4px;border-radius:2px}
+      .slider::-webkit-slider-thumb{width:20px;height:20px;margin-top:-8px;border:2px solid #e0c594;background:#1a1f29;box-shadow:0 0 0 4px rgba(211,176,124,.14)}
+      .moods{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:2px 0 14px}
+      .mood{padding:10px 1px;font-size:9.5px;letter-spacing:0;white-space:nowrap;border-radius:4px}
+      .switch-row{padding-top:11px}.switch-copy b{font-size:11px}.switch-copy small{font-size:8px}
+      .switch{width:44px;height:26px;border-radius:14px;flex:none}.switch:after{width:18px;height:18px;top:3px;left:3px}.switch.on:after{left:21px}
+      .dock-wrap{bottom:calc(12px + env(safe-area-inset-bottom));gap:0;max-width:calc(100vw - 16px);z-index:12}
+      .dock-label{display:none}
+      .dock{gap:2px;padding:4px;border-radius:12px;max-width:100%;overflow-x:auto;scrollbar-width:none;background:rgba(10,13,19,.8);box-shadow:0 8px 30px rgba(0,0,0,.3)}
+      .dock::-webkit-scrollbar{display:none}
+      .view-btn{min-width:0;flex:1 0 58px;padding:8px 6px 9px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10px;letter-spacing:.04em;line-height:1.15;white-space:nowrap}
+      .v-no{display:block;font-family:Georgia,"Times New Roman",serif;font-size:8px;letter-spacing:.06em;color:var(--gold);opacity:.86;line-height:1}
+      .v-name{display:none}.v-short{display:inline}
+      .view-btn.active:after{bottom:2px;width:14px}
+      .hint{display:none}.compass{display:none}
+      .hotspot{padding:12px;margin:-12px}.hotspot-dot{width:13px;height:13px}.hotspot-dot:after{width:3px;height:3px;left:4px;top:4px}.hotspot-label{display:none}
+      .toast{top:auto;bottom:calc(96px + env(safe-area-inset-bottom));font-size:11px;padding:10px 15px;max-width:88vw;line-height:1.6}
+      .modal{align-items:flex-end;justify-content:center;padding:0}
+      .modal-card{width:100%;max-width:100%;max-height:88vh;border-radius:18px 18px 0 0;grid-template-columns:1fr;position:relative;border-left:0;border-right:0;border-bottom:0}
+      .modal-image{height:168px;min-height:0;object-fit:cover;width:100%}
+      .modal-copy{padding:20px 20px calc(28px + env(safe-area-inset-bottom))}
+      .modal-copy .eyebrow{font-size:8px;margin-bottom:8px;letter-spacing:.18em}.modal-copy h2{font-size:22px;letter-spacing:.08em;margin-bottom:12px}
+      .modal-copy p{font-size:11.5px;line-height:1.9}.modal-copy ul{margin:14px 0}.modal-copy li{font-size:10.5px;padding:8px 0;line-height:1.6}
+      .tech{font-size:8px;letter-spacing:.12em;line-height:1.8}
+      .modal-close{position:absolute;top:10px;right:12px;width:36px;height:36px;border-radius:50%;background:rgba(9,12,18,.72);border:1px solid var(--line);font-size:20px;line-height:1;z-index:3;display:flex;align-items:center;justify-content:center}
+      .loader-inner{width:min(280px,78vw)}.loader-symbol{font-size:38px}
+    }
+    /* 桌面端为尾部可点光点保留下方滚动：只在支持悬停的设备显示 .v-num 分隔 */
+    @media (min-width: 961px) {
+      .v-no::after{content:" · "}
+      .v-name{display:inline}
+    }
+        .panel-toggle{transition:opacity .3s ease}body.fortune-focus .panel-toggle{opacity:0;pointer-events:none}
+    @media (min-width:961px){.hero{transition:opacity .5s ease,transform .5s ease}body.fortune-focus .hero{opacity:0;transform:translateX(-26px)}body.fortune-focus .panel{opacity:0;transform:translateX(26px);pointer-events:none;visibility:hidden;transition:opacity .3s ease,transform .3s ease,visibility 0s .3s}}
+    /* ---- 上上 / 大吉 专属演出：演出字幕 + 隐藏周边 UI ---- */
+    .topbar{transition:opacity .45s ease}body.blessing-focus .topbar{opacity:0;pointer-events:none}
+    body.blessing-focus .hero{opacity:0;transform:translateX(-26px);pointer-events:none}
+    body.blessing-focus .panel{opacity:0;transform:translateX(26px);pointer-events:none;visibility:hidden;transition:opacity .3s ease,transform .3s ease,visibility 0s .3s}
+    body.blessing-focus .panel-toggle{opacity:0;pointer-events:none}
+    #hotspots{transition:opacity .4s ease}body.blessing-focus #hotspots{opacity:0;pointer-events:none}
+    .dock-wrap{transition:opacity .45s ease,transform .45s ease}
+    body.blessing-focus .dock-wrap{opacity:0;pointer-events:none;transform:translateX(-50%) translateY(12px)}
+    body.blessing-focus .hint,body.blessing-focus .compass{opacity:0;transition:opacity .4s ease}
+    .bless-cap{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:44;width:min(92vw,600px);pointer-events:none;text-align:center;opacity:0;transition:opacity .6s ease;text-shadow:0 2px 16px rgba(0,0,0,.88),0 0 2px rgba(0,0,0,.9);font-family:"Microsoft YaHei","PingFang SC",sans-serif;padding:26px 16px 24px;background:radial-gradient(62% 86% at 50% 58%,rgba(6,10,16,.6),rgba(6,10,16,.24) 55%,transparent 78%)}
+    .bless-cap.on{opacity:1}
+    .bc-overline{display:flex;align-items:center;justify-content:center;gap:12px;font:10px Georgia,"Times New Roman",serif;letter-spacing:.36em;color:#e8ca90}
+    .bc-overline i{width:30px;height:1px;background:rgba(232,202,144,.65)}
+    .bc-tier{margin-top:9px;font:9.5px Georgia,serif;letter-spacing:.3em;color:#c9a46d}
+    .bc-title{margin-top:5px;font-family:"SimSun","Songti SC","STSong",serif;font-weight:700;font-size:42px;letter-spacing:.26em;text-indent:.26em;color:#f8efdd;line-height:1.15}
+    .bc-line{width:70px;height:2px;margin:13px auto 11px;background:linear-gradient(90deg,transparent,#e3b24c,transparent)}
+    .bc-sub{font-family:"SimSun","Songti SC",serif;font-size:14px;letter-spacing:.16em;color:#f0e4cc;line-height:1.55}
+    .bc-verse{display:block;margin-top:6px;font-size:12.5px;letter-spacing:.24em;color:#d9c6a0}
+    @media (max-width:960px){
+      .bless-cap{bottom:calc(46px + env(safe-area-inset-bottom))}
+      .bc-overline{font-size:8.5px;letter-spacing:.28em}
+      .bc-tier{font-size:8px;margin-top:7px}
+      .bc-title{font-size:31px;letter-spacing:.2em;text-indent:.2em}
+      .bc-line{margin:10px auto 8px;width:56px}
+      .bc-sub{font-size:11.5px;letter-spacing:.08em}
+      .bc-verse{font-size:10.5px;letter-spacing:.16em}
+    }
+    @media (prefers-reduced-motion:reduce){.bless-cap{transition:none}}
+</style>
+</head>
+<body>
+  <canvas id="scene" aria-label="可交互的雪隐古寺三维场景"></canvas>
+  <div class="vignette"></div><div class="grain"></div>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M4 12h32M8 8c7 3 17 3 24 0M10 13v20M30 13v20M7 19h26M14 19v14M26 19v14M4 33h32" stroke="currentColor" stroke-width="1.2"/><path d="M20 3v6M17 6l3 3 3-3" stroke="#bcd2ea" stroke-width="1.1"/><circle cx="20" cy="14" r="2.1" fill="#b24532"/></svg>
+      <div><div class="brand-name">雪隐古寺</div><div class="brand-sub">SNOWVEIL SANCTUARY</div></div>
+    </div>
+    <div class="top-actions">
+      <span class="live">雪景三维场景</span>
+      <button class="music-btn" id="musicBtn" aria-pressed="false" title="播放 / 暂停原创配乐"><span class="eq"><i></i><i></i><i></i></span><span id="musicLabel">雪落古寺</span></button>
+      <button class="text-btn" id="aboutBtn">创作手记 ↗</button>
+    </div>
+  </header>
+  <section class="hero">
+    <div class="eyebrow">AN INTERACTIVE WINTER LANDSCAPE · SNOWVEIL TEMPLE</div>
+    <h1><span>雪隐</span><span>古寺</span></h1>
+    <p>一雪入山，万籁俱寂。<br>在暮光与飞雪之间，驻足听钟。</p>
+    <div class="hero-line"></div><small>BLENDER × THREE.JS · CYCLES SNOW STUDY</small>
+  </section>
+  <button class="panel-toggle" id="panelToggle" aria-controls="panel" aria-expanded="false">氛围设置</button>
+  <div class="sheet-backdrop" id="sheetBackdrop"></div>
+  <aside class="panel collapsed" id="panel" aria-label="氛围设置">
+    <div class="panel-head"><span class="panel-title">风雪氛围</span><span class="panel-index">Atmosphere</span><button class="panel-close" id="panelClose" aria-label="关闭氛围设置">×</button></div>
+    <div class="panel-body">
+      <label class="control-label" for="snowfall">落雪密度 <output id="snowOut">62%</output></label>
+      <input class="slider" id="snowfall" type="range" min="0" max="100" value="62">
+      <label class="control-label" for="fog">山间寒雾 <output id="fogOut">48%</output></label>
+      <input class="slider" id="fog" type="range" min="0" max="100" value="48">
+      <label class="control-label" for="exposure">光影明度 <output id="exposureOut">1.00</output></label>
+      <input class="slider" id="exposure" type="range" min="60" max="175" value="100">
+      <div class="control-label">风格时刻</div>
+      <div class="moods">
+        <button class="mood active" data-mood="sunset">雪霁夕照</button>
+        <button class="mood" data-mood="morning">晨雪初晴</button>
+        <button class="mood" data-mood="bluehour">蓝调暮雪</button>
+        <button class="mood" data-mood="night">月夜雪寺</button>
+        <button class="mood" data-mood="blizzard">风雪迷寺</button>
+      </div>
+      <div class="switch-row"><div class="switch-copy"><b>漫天飞雪</b><small>DRIFTING SNOWFALL</small></div><button class="switch on" id="snowToggle" aria-label="开关落雪"></button></div>
+      <div class="switch-row"><div class="switch-copy"><b>原创配乐</b><small>雪落古寺 · 生成式作曲</small></div><button class="switch on" id="musicToggle" aria-label="开关配乐"></button></div>
+      <label class="control-label" for="volume" style="margin-top:13px">配乐音量 <output id="volumeOut">60%</output></label>
+      <input class="slider" id="volume" type="range" min="0" max="100" value="60" style="margin-bottom:2px">
+    </div>
+  </aside>
+  <div id="hotspots">
+    <button class="hotspot" data-view="temple" data-note="重檐山寺 · 雪覆瓦脊、脊兽与冰凌"><span class="hotspot-dot"></span><span class="hotspot-label">重檐山寺</span></button>
+    <button class="hotspot" data-view="maple" data-note="雪中古枫 · 白雪红枫与枝干积雪"><span class="hotspot-dot"></span><span class="hotspot-label">雪中古枫</span></button>
+    <button class="hotspot" data-view="lantern" data-note="长明石灯 · 暖光落在扫雪石径上"><span class="hotspot-dot"></span><span class="hotspot-label">长明石灯</span></button>
+    <button class="hotspot" data-view="bridge" data-note="溪桥锦鲤 · 石拱桥下流水游鱼，雪岸碣石"><span class="hotspot-dot"></span><span class="hotspot-label">溪桥游鱼</span></button>
+    <button class="hotspot" data-view="pagoda" data-note="四重宝塔 · 雪檐层层，回廊环抱"><span class="hotspot-dot"></span><span class="hotspot-label">四重宝塔</span></button>
+    <button class="hotspot" id="hotspotBirds" data-bird="1" data-note="林鸟三友 · 点此近观画眉 / 日本树莺 / 暗绿绣眼"><span class="hotspot-dot"></span><span class="hotspot-label">林鸟三友</span></button>
+    <button class="hotspot" id="hotspotFortune" data-view="fortune" data-note="雪隐签亭 · 丁未开年签，轻摇签筒求一支"><span class="hotspot-dot"></span><span class="hotspot-label">求签亭</span></button>
+  </div>
+  <div class="dock-wrap"><div class="dock-label">CHOOSE YOUR PERSPECTIVE</div><nav class="dock" aria-label="镜头预设">
+    <button class="view-btn active" data-view="main"><span class="v-no">01</span><span class="v-name">参考构图</span><span class="v-short">构图</span></button><button class="view-btn" data-view="stroll"><span class="v-no">02</span><span class="v-name">雪桥漫游</span><span class="v-short">漫游</span></button><button class="view-btn" data-view="overview"><span class="v-no">03</span><span class="v-name">建筑鸟瞰</span><span class="v-short">鸟瞰</span></button><button class="view-btn" data-view="bridge"><span class="v-no">04</span><span class="v-name">溪桥锦鲤</span><span class="v-short">溪桥</span></button><button class="view-btn" data-view="pagoda"><span class="v-no">05</span><span class="v-name">雪塔回廊</span><span class="v-short">雪塔</span></button><button class="view-btn" data-view="fortune"><span class="v-no">06</span><span class="v-name">求签台</span><span class="v-short">求签</span></button>
+  </nav></div>
+  <div class="hint"><span class="mouse"></span><span><b>拖动</b> 环视 · <b>拖划水面</b> 涟漪/引鱼 · <b>长按水面</b> 撒饵 · <b>点鱼</b> 惊散 · <b>求签</b> 摇签筒 · <b>M</b> 配乐</span></div>
+  <div class="compass"><div class="needle" id="needle"></div></div>
+  <div class="toast" id="toast"></div>
+  <div class="modal" id="aboutModal" role="dialog" aria-modal="true" aria-label="创作手记">
+    <div class="modal-card modal-card--text"><div class="modal-copy"><button class="modal-close" id="closeModal">×</button><div class="eyebrow">FROM AUTUMN TO WINTER · AN EXTENDED TEMPLE</div><h2>一场大雪，把庭院还给寂静</h2><p>在红枫古寺的骨架上再向四周扩建，并让一条雪溪从山门前横穿而过：单孔石拱桥、扫雪石阶、桥下锦鲤与两岸碣石水滩，把前景也变成可看的风景。</p><ul><li>中央单孔石拱桥：歇山式雪阶、莲花栏板、锦鲤灯与桥洞薄雾</li><li>雪溪与浅滩：流水法线、冰缘、卵石河床、枯苇和雪盖碣石</li><li>桥下游鱼：CC0 骨骼锦鲤（六骨、八段游动动画）在实时雪水中回游；<b>长按水面撒饵</b>鱼群围抢、<b>指尖慢划</b>几尾好奇尾随、<b>点中锦鲤</b>摆尾溅水惊散、<b>雪点落水</b>偶有锦鲤探头</li><li>活水雪溪：高度场波方程涟漪、折射卵石与游鱼、<b>石桥与亭檐的实时平面倒影</b>、日光金鳞，指尖点水即起涟漪</li>
+    <li>雪地留痕：雪面轻点留脚印与雪粉，按住拖动踩出一串足迹，点红枫松枝抖落枝头积雪</li>
+    <li>林鸟三友：按配乐里的竹林鸟鸣复原的 画眉（主鸣，茶褐羽）/ 日本树莺（橄榄褐）/ 暗绿绣眼（黄绿小雀）—— CC0 写实鸣禽换羽改造，栖于签亭檐角与立牌、纸灯笼顶、溪桥望柱、红枫枝头、长明石灯、山寺重檐与古塔；会理羽、张望、啄食、鸣叫（音效直接剪自与配乐同源的 CC0 竹林实录），点枝或点鸟即惊飞抖雪；晨雪夕照时活跃，入夜与风雪天陆续躲进檐下归巢</li><li>雪隐签亭：桥东四角签亭，按住签筒摇一支 2027 丁未开年签 —— 六十四签（上上 8 / 大吉 11 / 吉 18 / 小吉 15 / 平 10 + 初雪签、除夕签 2 支隐藏特签）、七言四句签诗、心绪/因缘/前程三维解析、宜忌与藏签册；每日首开可免费取「今日一签」；关签后诸景应签 —— 檐冰滴落、松枝抖雪、石灯长明、古塔摇金、两灯次第亮起，藏签册中亦可点「应签」重看</li><li>曲顶覆雪：瓦脊雪堆、檐口雪唇与下垂冰凌</li><li>疏林与冬枝：减少密集雪松，换入河滩巨石、裸枝与远山</li><li>扩建建筑群：四重宝塔、后殿、角楼、回廊与朱墙</li><li>真实雪暮天空：Poly Haven 雪湖全景 HDRI，搭配低角度冬阳与山雾</li><li>五种时刻：雪霁夕照 / 晨雪初晴 / 蓝调暮雪 / 月夜雪寺 / 风雪迷寺</li><li>原创配乐《雪落古寺》：古筝、洞箫、梵钟、风铃与山风合成</li></ul><p>Blender 工程使用 Cycles + OptiX、HDRI 天空与物理体积雾；GLB 使用同一份模型与扫描贴图，网页另驱动游鱼、水纹与落雪。</p><div class="tech">POLY HAVEN CC0 WINTER LAKE HDRI & SNOW SCANS · FLORAZIA CC0 MAPLE SCANS · MINT.GG CC0 RIGGED KOI · ORIGINAL GENERATIVE SCORE</div></div></div>
+  </div>
+  <div class="loader" id="loader"><div class="loader-inner"><div class="loader-symbol">雪隐</div><div class="loader-en">ENTERING THE SNOWVEIL</div><div class="load-track"><div class="load-fill" id="loadFill"></div></div><div class="load-meta"><span id="loadStatus">正在铺开风雪</span><span id="loadPercent">0%</span></div><div class="loader-error" id="loadError"></div></div></div>
+  <audio id="bgm" loop preload="auto" src="./assets/music/snow_temple_theme.mp3"></audio>
+  <script type="module" src="./app_snow.bundle.js"></script>
+</body>
+</html>

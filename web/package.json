@@ -1,0 +1,21 @@
+{
+  "name": "snowveil-temple",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "雪隐古寺 · Snowveil Sanctuary — interactive snowy temple (Three.js r180 + cannon-es)",
+  "scripts": {
+    "build": "esbuild app_snow.js --bundle --format=esm --external:./vendor_three.js --outfile=app_snow.bundle.js",
+    "vendor": "esbuild vendor_entry.js --bundle --minify --format=esm --outfile=vendor_three.js",
+    "serve": "python start_snow_server.py",
+    "pack": "python ../scripts/web/pack_mobile.py"
+  },
+  "dependencies": {
+    "cannon-es": "^0.20.0",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.11",
+    "javascript-obfuscator": "^5.12.3"
+  }
+}
