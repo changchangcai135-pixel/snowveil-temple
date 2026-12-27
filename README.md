@@ -106,7 +106,7 @@ python start_mobile_server.py      # 局域网可打开的静态站
 │  ├─ FEATURES.md            完整功能与玩法清单
 │  ├─ ARCHITECTURE.md        前端架构、渲染管线与数据格式
 │  ├─ BUILD.md               构建、打包、资源管线与部署
-│  ├─ CHANGELOG.md           版本演进 v1 → v11.1
+│  ├─ CHANGELOG.md           版本演进 v1 → v11.2
 │  └─ media/                 README 与文档截图（压缩 JPG）
 ├─ web/                      可运行的前端（Three.js r180）
 │  ├─ snow.html              页面与样式（HUD / 面板 / 热点 / 弹层）
