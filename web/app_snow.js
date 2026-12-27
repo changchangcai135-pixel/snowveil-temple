@@ -18,6 +18,7 @@ const loadPercent = document.querySelector('#loadPercent');
 const loadStatus = document.querySelector('#loadStatus');
 const loadError = document.querySelector('#loadError');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lockQuality = /[?&]hq=1/.test(location.search);   // ?hq=1: keep full quality for 4K stills / capture
 const isMobile = matchMedia('(max-width: 960px)').matches;
 
 let renderer;
@@ -1156,7 +1157,7 @@ function animate() {
   const frameNow = performance.now();
   const rawDt = Math.max(0.001, (frameNow - lastFrameTime) / 1000);
   lastFrameTime = frameNow;
-  if (model && !lowQualitySettled && frameNow - modelLoadedAt > 1000) {
+  if (model && !lowQualitySettled && !lockQuality && frameNow - modelLoadedAt > 1000) {
     if (rawDt < 0.24) {
       perfAccum += rawDt; perfFrames++;
       if (perfAccum > 1.7) {
